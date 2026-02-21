@@ -1,0 +1,3 @@
+moviepy
+
+# kali linux dosent have moviepy.editor , One must and should install moviepy via pip inside a virtual environment

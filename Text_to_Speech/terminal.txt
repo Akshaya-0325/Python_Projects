@@ -1,0 +1,20 @@
+zip -r archive.zip DSP_LAB
+pip3 install <package_name> --break-system-packages
+
+
+ h1 = add 1, if a block is on the correct block/table, otherwise, subtract 1.
+h2 = add n if a block is sitting on a correct tower of size n, otherwise, subtract n.
+h3 = number of misplaced blocks, blocks not in final position.
+h4 = number of correctly placed blocks, blocks in final position. 
+
+
+If you still want MongoDB after Chrome is installed, add the official repo and reinstall cleanly:
+
+wget -qO - https://www.mongodb.org/static/pgp/server-7.0.asc | sudo apt-key add -
+echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/debian bookworm/mongodb-org/7.0 main" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+sudo apt update
+sudo apt install mongodb-org -y
+
+google-chrome --version
+mongod --version
+

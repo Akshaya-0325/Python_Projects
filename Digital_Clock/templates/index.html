@@ -1,0 +1,64 @@
+<html>
+    <head>
+        <title>Digital Clock</title>
+        <style>
+             body{
+            background:beige;
+            text-align:center;
+            font-family:"Times New Roman";
+        }
+        .box{
+            display:inline-block;
+            width:129px;
+            height:120px;
+            background:navy;
+            color:white;
+            font-size:50px;
+            margin:10px;
+            line-height:120px;
+        }
+        .label{
+            font-size:18px;
+            margin-bottom:20px;
+        }
+        </style>
+        <script>
+            function updateClock(){
+                fetch("/time") // Calls Flask /time route. Fetches JSON data
+                .then(response=> response.json())  //Converts response → JavaScript object
+                .then(data =>{ //data contains time info sent by Flask
+                    //Finds HTML element with particular id and Updates its text with current time
+                    document.getElementById("hr").innerText=data.hour;
+                    document.getElementById("min").innerText=data.minute;
+                    document.getElementById("sec").innerText=data.second;
+                    document.getElementById("ampm").innerText=data.ampm;
+                    document.getElementById("date").innerText=data.date;
+                    document.getElementById("month").innerText=data.month;
+                    document.getElementById("year").innerText=data.year;
+                    document.getElementById("day").innerText=data.day;
+                });
+            }
+            setInterval(updateClock,1000); //Calls updateClock() every 1 second. This replaces Tkinter’s .after()
+        </script>
+    </head>
+    <body onload="updateClock()"> <!--Calls function once page loads.Avoids empty screen-->
+        <h1>Digital Clock</h1>
+        <div>
+            <div class="box" id="hr">{{time.hour}}</div>
+            <div class="box" id="min">{{time.minute}}</div>
+            <div class="box" id="sec">{{time.second}}</div>
+            <div class="box" id="ampm">{{time.ampm}}</div>
+        </div>
+        
+        <div class="label">Hour &nbsp;&nbsp; Min &nbsp;&nbsp; Sec &nbsp;&nbsp; AM/PM</div>
+        
+        <div>
+            <div class="box" id="date">{{time.date}}</div>
+            <div class="box" id="month">{{time.month}}</div>
+            <div class="box" id="year">{{time.year}}</div>
+            <div class="box" id="day">{{time.day}}</div>
+        </div>
+        
+        <div class="label">Date &nbsp;&nbsp; Month &nbsp;&nbsp; Year &nbsp;&nbsp; Day</div>        
+    </body>
+</html>
